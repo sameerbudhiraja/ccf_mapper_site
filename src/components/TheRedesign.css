@@ -1,0 +1,30 @@
+.the-redesign__improvements {
+  list-style: none;
+  margin: var(--sp-6) 0;
+}
+
+.the-redesign__improvements li {
+  padding: var(--sp-3) 0 var(--sp-3) var(--sp-6);
+  position: relative;
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  line-height: 1.7;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.the-redesign__improvements li:last-child {
+  border-bottom: none;
+}
+
+.the-redesign__improvements li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  top: var(--sp-3);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.the-redesign__improvements li strong {
+  color: var(--ink);
+}

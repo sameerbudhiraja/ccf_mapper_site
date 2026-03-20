@@ -1,0 +1,26 @@
+.why-it-failed__modes {
+  list-style: none;
+  margin: var(--sp-6) 0;
+}
+
+.why-it-failed__modes li {
+  padding: var(--sp-2) 0 var(--sp-2) var(--sp-6);
+  position: relative;
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  line-height: 1.7;
+}
+
+.why-it-failed__modes li::before {
+  content: '×';
+  position: absolute;
+  left: 0;
+  top: var(--sp-2);
+  font-weight: 700;
+  color: var(--accent);
+  font-size: var(--text-base);
+}
+
+.why-it-failed__modes li strong {
+  color: var(--ink);
+}

@@ -495,7 +495,7 @@ function MappingVisualizationInner() {
             className="mapping-controls"
             position="top-right"
           />
-          <Background variant="dots" gap={30} color="#black" />
+          <Background variant="dots" gap={30} color="#000000" />
         </ReactFlow>
 
         {/* ── HOVER TOOLTIP ── */}

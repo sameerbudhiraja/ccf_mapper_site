@@ -7,7 +7,7 @@ function BlogFooter() {
         <div className="blog-footer__brand">CCF Mapper Devlog</div>
         <div className="blog-footer__links">
           <a
-            href="https://github.com"
+            href="https://github.com/sameerbudhiraja/ccf_mapper"
             className="blog-footer__link"
             target="_blank"
             rel="noopener noreferrer"

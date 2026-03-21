@@ -17,11 +17,7 @@ function WhyItFailed() {
         </p>
 
         <div className="callout">
-          "The simpler pipeline matched controls based on wording similarity
-          instead of actual security relevance. Two controls could share 80% of
-          the same keywords and mean completely different things. And with no
-          quality scoring, there was no way to distinguish high-confidence
-          mappings from questionable ones."
+          "The simpler pipeline matched controls based on how similar the words were, not how secure they really were. Two controls could have 80% of the same keywords but mean something completely different. And without quality scoring, it was impossible to tell the difference between mappings that were sure to be right and those that were not."
         </div>
 
         <p className="prose">

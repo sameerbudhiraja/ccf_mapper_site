@@ -14,12 +14,12 @@ function WhatsWorking() {
         <h2 className="section__heading">What's Working Now</h2>
 
         <p className="prose">
-          The full pipeline runs end-to-end. I've successfully extracted
-          controls from
-          <strong> CIS Controls v8</strong> using PageIndex's Vectorless RAG,
-          and the system processes each internal control through the complete
-          workflow: mapping → quality control via Judge LLM → human review (when
-          needed) → final output.
+          The entire pipeline is end-to-end. I have been able to chase controls
+          out of
+          <strong> CIS Controls v8</strong> with the Vectorless RAG of
+          PageIndex, and the system has implemented the entire workflow of
+          mapping, through quality control in the form of Judge LLM, to human
+          review (where necessary) and the end product.
         </p>
 
         <p className="prose">
@@ -32,12 +32,13 @@ function WhatsWorking() {
         </p>
 
         <p className="prose">
-          The <strong>Judge LLM</strong> is a second-pass evaluation stage that
-          scores each mapping for semantic correctness and confidence. It
-          evaluates whether the mapping truly captures the security intent,
-          flags likely errors, and estimates confidence levels (High / Medium /
-          Low). This enables automatic approval of high-confidence results and
-          flagging of uncertain ones for human review.
+          The <strong>Judge LLM</strong> is a second-pass assessment phase,
+          which marks every mapping as semantically correct or incorrect and
+          confident or not. It also determines the degree to which the mapping
+          is correcting the security intent, points to potential errors, and
+          approximates the confidence levels (High / Medium / Low). It will
+          allow automatic approval of high-confidence results and marking out of
+          uncertain ones to be reviewed by a human being.
         </p>
 
         <AM01MiniViz />
@@ -49,16 +50,15 @@ function WhatsWorking() {
         </div>
 
         <div className="note-box">
-          Current status: CIS Controls v8 is the only framework fully validated
-          end-to-end at this stage. This is a deliberate consequence of resource
-          constraints — the PageIndex API operates under a limited quota that
-          restricts concurrent extractions to one framework at a time, and
-          smaller locally-run LLMs introduce significant latency at scale. Both
-          constraints are addressable: higher API quotas or a distributed
-          extraction strategy would enable parallel processing of NIST 800-53,
-          ISO 27001, PCI DSS, and others without any architectural changes. The
-          mapper, judge, and human review pipeline are production-ready and
-          framework-agnostic by design — CIS simply ran first.
+          Current status: Right now, CIS Controls v8 is the only framework
+          that’s been fully validated end-to-end. This is mainly because of
+          limited resources at the moment, so CIS was picked as the starting
+          point. I’m currently thinking through an architecture that uses
+          smaller, efficient LLMs working together to handle this process at
+          scale. The idea is to make the pipeline lighter and more scalable
+          without needing major changes. Other models such as NIST 800-53, ISO
+          27001, PCI DSS, etc. can also be mapped rather intuitively with a some
+          twist and adjustment.
         </div>
 
         <div className="results-performance">

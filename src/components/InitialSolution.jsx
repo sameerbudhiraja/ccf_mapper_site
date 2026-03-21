@@ -20,10 +20,7 @@ function InitialSolution() {
         <h2 className="section__heading">Initial Solution (v1.0)</h2>
 
         <p className="prose">
-          My first attempt used a simpler RAG pipeline. The idea was
-          straightforward: ingest compliance PDFs, extract text via OCR, chunk
-          the content, generate vector embeddings, store them in a vector
-          database, and use similarity search to find matching controls.
+          I used a simpler RAG pipeline for my first try. The plan was simple: take compliance PDFs, use OCR to get the text, break it up into chunks, make vector embeddings, put them in a vector database, and use similarity search to find controls that match.
         </p>
 
         <div className="initial-solution__pipeline">
@@ -38,10 +35,7 @@ function InitialSolution() {
         </div>
 
         <p className="prose">
-          The pipeline would parse PDFs, extract controls using OCR, pre-process
-          the text, then ask an LLM to map internal controls against external
-          requirements. In theory, it should work. Vector embeddings capture
-          semantic meaning, and similarity search finds the closest matches.
+          The pipeline would read PDFs, use OCR to find controls, clean up the text, and then use an LLM to match internal controls to external requirements. It should work in theory. Vector embeddings hold semantic meaning, and similarity search finds the best matches.
         </p>
 
         <p className="prose">

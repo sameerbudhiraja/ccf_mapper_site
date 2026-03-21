@@ -8,9 +8,7 @@ function BlogHero() {
         <div className="blog-hero__meta">March 2026 · 12 min read</div>
 
         <h1 className="blog-hero__title">
-          Build: Common Control Framework Mapper -
-          <br />
-          Automation
+          Common Control Framework Mapper - Automation
         </h1>
 
         <h2 className="blog-hero__subtitle">

@@ -19,17 +19,14 @@ function Difficulties() {
 
         <ol className="num-list">
           <li>
-            <strong>Context windows are finite.</strong> You can't shove an
-            entire compliance document into an LLM context window — even large
-            models choke on 200-page PDF structures. Pre-processing and chunking
-            remain essential, but the <em>how</em> matters enormously.
+            <strong>Context management matters: </strong>Large compliance
+            documents must be structured and chunked effectively; model context
+            limits make naive ingestion impractical.
           </li>
           <li>
-            <strong>Schema enforcement is safety.</strong> Without strict JSON
-            output parsing, the LLM would return markdown, free-text reasoning,
-            or hallucinated field names. LangChain's{" "}
-            <code>JsonOutputParser</code> is the only way to prevent
-            "hallucinated keys" from breaking the downstream pipeline.
+            <strong>Strict schema enforcement is critical: </strong>
+            Constraining outputs to validated JSON prevents inconsistent
+            structures and ensures pipeline reliability. Without strict JSON
           </li>
           <li>
             <strong>Quality control must be automated.</strong> A single LLM
@@ -50,26 +47,12 @@ function Difficulties() {
             took priority because it had the cleanest structure. NIST and ISO
             extractions are queued but limited by API throughput.
           </li>
-          <li>
-            <strong>Prompt engineering is iterative.</strong> The 16-rule system
-            prompt went through dozens of revisions. Early versions either
-            over-matched (everything was FULL) or under-matched (everything was
-            NONE). Finding the right balance required studying real compliance
-            analyst decisions. The Judge LLM required its own round of tuning to
-            calibrate confidence thresholds.
-          </li>
-          <li>
-            <strong>Auditability is a feature, not an afterthought.</strong>{" "}
-            Once you add human review, you must track every decision, who made
-            it, when, and why. This audit trail is essential for compliance
-            frameworks and builds stakeholder confidence.
-          </li>
         </ol>
 
         <div className="callout">
-          "The biggest lessons: separate concerns ruthlessly, automate quality
-          control with a second LLM pass, trust the human to validate edge
-          cases, and make everything auditable."
+          "strong separation of concerns, structured outputs, layered
+          evaluation, and human oversight are essential — but ultimately, it all
+          comes down to <strong>GIGO (Garbage In, Garbage Out).</strong>"
         </div>
       </div>
     </section>

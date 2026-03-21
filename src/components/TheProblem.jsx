@@ -17,10 +17,7 @@ function TheProblem() {
         <h2 className="section__heading">The Problem</h2>
 
         <p className="prose">
-          A <strong>Common Controls Framework (CCF)</strong> is a unified set of
-          internal security controls made by merging requirements from multiple
-          compliance frameworks into one structure. Companies usually need to
-          deal with multiple standards at the same time:
+          A <strong>Common Controls Framework (CCF)</strong> is a single set of internal security controls that were created by combining the requirements of several compliance frameworks into one. Companies often have to follow more than one set of rules at the same time:
         </p>
 
         <div className="the-problem__pills">
@@ -32,16 +29,14 @@ function TheProblem() {
         </div>
 
         <p className="prose">
-          A lot of these overlap. So instead of maintaining a separate control
-          set for every framework, you build a CCF where one internal control
-          can "cover" multiple external requirements.
+          A lot of these overlap. So, instead of having a separate set of controls for each framework, you make a CCF where one internal control can "cover" a number of external requirements.
         </p>
 
         <div className="stat-callout">
           <div className="img-frame">
             <img
               src="/assets/ccf-adobe-illustration.webp"
-              alt="ccf-adobe-illustration"
+              alt="Diagram showing Adobe's CCF condensing thousands of compliance requirements into a smaller unified control set"
               loading="lazy"
             />
             <div className="img-frame__caption">

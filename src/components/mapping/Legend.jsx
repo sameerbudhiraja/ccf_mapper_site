@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { DOMAIN_COLORS, domainColor } from "../../utils/mappingData";
+import { domainColor } from "../../utils/mappingData";
 
 /**
  * Legend overlay — bottom-left of the canvas.
@@ -14,9 +14,11 @@ const Legend = memo(({ activeDomain, onDomainClick, domains }) => {
           {domains.map((d) => (
             <button
               key={d}
+              type="button"
               className={`legend-domain-btn ${activeDomain === d ? "legend-domain-active" : ""}`}
               onClick={() => onDomainClick(d)}
               title={d}
+              aria-pressed={activeDomain === d}
             >
               <span
                 className="legend-dot"

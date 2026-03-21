@@ -24,6 +24,7 @@ const DetailPanel = memo(({ control, result, onClose }) => {
           {control["CCF ID"]}: {control["Control Name"]}
         </h3>
         <button
+          type="button"
           className="detail-panel-close"
           onClick={onClose}
           aria-label="Close"

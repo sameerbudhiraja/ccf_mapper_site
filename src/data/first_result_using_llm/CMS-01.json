@@ -1,0 +1,14 @@
+{
+  "internal_control_id": "CMS-01",
+  "internal_control_name": "Customer Administrative Access",
+  "processed_at": "2026-03-20T10:16:45.841276+00:00",
+  "total_mapped": 1,
+  "mappings": [
+    {
+      "safeguard_id": "6.8",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "CIS 6.8 mandates defining and maintaining role-based access control with documented access rights for enterprise roles, which encompasses the privileged user roles and access management capability required by CMS-01 for customer-facing applications."
+    }
+  ]
+}

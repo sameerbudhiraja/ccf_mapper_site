@@ -1,0 +1,14 @@
+{
+  "internal_control_id": "CFM-08",
+  "internal_control_name": "Configuration Check Reconciliation: Logging",
+  "processed_at": "2026-03-20T10:09:11.214986+00:00",
+  "total_mapped": 1,
+  "mappings": [
+    {
+      "safeguard_id": "8.2",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "CIS 8.2 ensures logging is enabled across enterprise assets, which is the security objective CFM-08 validates through inventory reconciliation and remediation; 8.2 establishes the logging coverage that CFM-08 confirms."
+    }
+  ]
+}

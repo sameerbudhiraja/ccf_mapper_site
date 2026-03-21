@@ -1,0 +1,44 @@
+{
+  "internal_control_id": "CFM-05",
+  "internal_control_name": "Client Run Time Technologies",
+  "processed_at": "2026-03-20T10:04:24.784001+00:00",
+  "total_mapped": 6,
+  "mappings": [
+    {
+      "safeguard_id": "2.3",
+      "framework": "CIS Controls v8.1",
+      "mapping": "FULL",
+      "reason": "Addressing unauthorized software by removing it from use directly satisfies the requirement to disable prohibited client run time technologies."
+    },
+    {
+      "safeguard_id": "2.5",
+      "framework": "CIS Controls v8.1",
+      "mapping": "FULL",
+      "reason": "Application allowlisting technically enforces the prohibition of unauthorized executables, directly disabling prohibited technologies."
+    },
+    {
+      "safeguard_id": "2.6",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Allowlisting authorized libraries controls a component-level subset of runtime execution, addressing a specific technical subset of client run time technologies."
+    },
+    {
+      "safeguard_id": "2.7",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Allowlisting authorized scripts controls script execution engines, addressing a specific type subset of client run time technologies."
+    },
+    {
+      "safeguard_id": "9.1",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Restricting execution to supported browsers and email clients covers a specific application subset of client run time technologies."
+    },
+    {
+      "safeguard_id": "9.4",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Restricting unauthorized browser and email extensions addresses a component subset of client run time technologies."
+    }
+  ]
+}

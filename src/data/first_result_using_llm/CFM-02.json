@@ -1,0 +1,32 @@
+{
+  "internal_control_id": "CFM-02",
+  "internal_control_name": "Default \"Deny-all\" Settings",
+  "processed_at": "2026-03-20T10:00:36.985145+00:00",
+  "total_mapped": 9,
+  "mappings": [
+    {
+      "safeguard_id": "4.5",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Host-based firewalls on end-user devices explicitly require a default-deny rule, directly satisfying the deny-all configuration objective for endpoint network traffic."
+    },
+    {
+      "safeguard_id": "13.4",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Traffic filtering between network segments restricts access by default, implementing a deny-all posture for inter-segment communication."
+    },
+    {
+      "safeguard_id": "13.9",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Port-level access control (802.1X) denies network access by default unless authenticated, implementing a deny-all posture for port access."
+    },
+    {
+      "safeguard_id": "13.10",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Application layer filtering restricts traffic by default, implementing a deny-all posture for application-level network access."
+    }
+  ]
+}

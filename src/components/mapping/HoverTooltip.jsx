@@ -52,6 +52,7 @@ const HoverTooltip = memo(
                     className={`tooltip-badge tooltip-badge-${m.mapping.toLowerCase()}`}
                   >
                     {m.safeguard_id}
+                    {m.mapping_origin === "judge_added" ? " (+)" : ""}
                     {suffix}
                   </span>
                 );

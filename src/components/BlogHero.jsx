@@ -8,26 +8,29 @@ function BlogHero() {
         <div className="blog-hero__meta">March 2026 · 12 min read</div>
 
         <h1 className="blog-hero__title">
-          Building a Trustworthy
+          Build: Common Control Framework Mapper -
           <br />
-          AI-Powered Compliance Mapper —
-          <br />
-          From Scratch
+          Automation
         </h1>
 
+        <h2 className="blog-hero__subtitle">
+          Mapping Compliance Controls Shouldn’t Be Manual.
+        </h2>
+
         <p className="blog-hero__intro">
-          "How I built an end-to-end system to automate security control mapping
-          with AI-powered quality control and human oversight. Using Vectorless
-          RAG, LLM reasoning, automatic confidence scoring, and
-          human-in-the-loop review to create a robust, auditable solution."
+          An end-to-end system that automates security control mapping using
+          Vectorless RAG, LLM reasoning, automatic confidence scoring, and
+          human-in-the-loop review — built for auditability from day one.
         </p>
 
-        <Link to="/mapping" className="blog-hero__mapping-link">
-          Open mapping visualization
-        </Link>
-        <a href="#problem" className="blog-hero__cta">
-          Start reading
-        </a>
+        <div className="blog-hero__actions">
+          <Link to="/mapping" className="blog-hero__mapping-link">
+            Open mapping visualization
+          </Link>
+          <a href="#problem" className="blog-hero__cta">
+            Start reading
+          </a>
+        </div>
       </div>
     </section>
   );

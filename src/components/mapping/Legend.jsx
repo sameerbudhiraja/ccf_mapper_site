@@ -29,19 +29,15 @@ const Legend = memo(({ activeDomain, onDomainClick, domains }) => {
       </div>
 
       <div className="legend-section">
-        <div className="legend-title">Edge Types</div>
+        <div className="legend-title">Mapping Origin</div>
         <div className="legend-edges">
           <div className="legend-edge-item">
-            <span className="legend-edge-line legend-edge-full" />
-            <span>FULL</span>
+            <span className="legend-edge-line legend-edge-kept" />
+            <span>Kept after judge</span>
           </div>
           <div className="legend-edge-item">
-            <span className="legend-edge-line legend-edge-partial" />
-            <span>PARTIAL</span>
-          </div>
-          <div className="legend-edge-item">
-            <span className="legend-edge-line legend-edge-none" />
-            <span>NONE</span>
+            <span className="legend-edge-line legend-edge-added" />
+            <span>Added by judge</span>
           </div>
         </div>
       </div>

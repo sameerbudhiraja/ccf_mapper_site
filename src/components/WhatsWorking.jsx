@@ -1,4 +1,6 @@
+import { Link } from "react-router-dom";
 import "./WhatsWorking.css";
+import AM01MiniViz from "./AM01MiniViz";
 
 function WhatsWorking() {
   return (
@@ -38,124 +40,25 @@ function WhatsWorking() {
           flagging of uncertain ones for human review.
         </p>
 
-        <div className="img-frame">
-          <img
-            src="/assets/terminal_project_running.png"
-            alt="CCF Mapper pipeline running in terminal"
-            loading="lazy"
-          />
-          <div className="img-frame__caption">
-            Pipeline execution — processing 120 internal controls through
-            mapping + judge + review
-          </div>
-        </div>
+        <AM01MiniViz />
 
-        <div className="code-block">
-          <div className="code-block__header">
-            AM-01.json — sample mapping result (post-judge)
-          </div>
-          <pre className="code-block__body">
-            {`{
-  `}
-            <span className="key">"internal_control_id"</span>
-            {`: `}
-            <span className="str">"AM-01"</span>
-            {`,
-  `}
-            <span className="key">"internal_control_name"</span>
-            {`: `}
-            <span className="str">"Inventory Management"</span>
-            {`,
-  `}
-            <span className="key">"total_mapped"</span>
-            {`: `}
-            <span className="num">3</span>
-            {`,
-  `}
-            <span className="key">"mappings"</span>
-            {`: [
-    {
-      `}
-            <span className="key">"safeguard_id"</span>
-            {`: `}
-            <span className="str">"1.1"</span>
-            {`,
-      `}
-            <span className="key">"mapping"</span>
-            {`: `}
-            <span className="full">"FULL"</span>
-            {`,
-      `}
-            <span className="key">"reason"</span>
-            {`: `}
-            <span className="str">
-              "Both controls require maintaining an accurate inventory of
-              information systems."
-            </span>
-            {`,
-      `}
-            <span className="key">"judge_verdict"</span>
-            {`: `}
-            <span className="str">"APPROVED"</span>
-            {`,
-      `}
-            <span className="key">"confidence"</span>
-            {`: `}
-            <span className="num">0.92</span>
-            {`
-    },
-    {
-      `}
-            <span className="key">"safeguard_id"</span>
-            {`: `}
-            <span className="str">"1.2"</span>
-            {`,
-      `}
-            <span className="key">"mapping"</span>
-            {`: `}
-            <span className="partial">"PARTIAL"</span>
-            {`,
-      `}
-            <span className="key">"reason"</span>
-            {`: `}
-            <span className="str">
-              "CCF control is broader; safeguard specifically addresses
-              unauthorized assets."
-            </span>
-            {`,
-      `}
-            <span className="key">"judge_verdict"</span>
-            {`: `}
-            <span className="str">"FLAGGED"</span>
-            {`,
-      `}
-            <span className="key">"confidence"</span>
-            {`: `}
-            <span className="num">0.68</span>
-            {`
-    }
-  ]
-}`}
-          </pre>
+        <div style={{ textAlign: "center" }}>
+          <Link to="/mapping" className="blog-hero__mapping-link">
+            Open mapping visualization
+          </Link>
         </div>
 
         <div className="note-box">
-          <strong>Current status:</strong> CIS Controls v8 is the only framework
-          with extracted controls. PageIndex API rate limits mean one framework
-          at a time — but the architecture is ready for NIST, ISO, PCI DSS, and
-          more as extraction runs complete. The judge + human review components
-          are production-ready and can handle any external framework.
-        </div>
-
-        <div className="img-frame">
-          <img
-            src="/assets/example_result_after_mapping.png"
-            alt="Example mapping result in interface"
-            loading="lazy"
-          />
-          <div className="img-frame__caption">
-            Mapping result — control AM-01 mapped against CIS v8 safeguards
-          </div>
+          Current status: CIS Controls v8 is the only framework fully validated
+          end-to-end at this stage. This is a deliberate consequence of resource
+          constraints — the PageIndex API operates under a limited quota that
+          restricts concurrent extractions to one framework at a time, and
+          smaller locally-run LLMs introduce significant latency at scale. Both
+          constraints are addressable: higher API quotas or a distributed
+          extraction strategy would enable parallel processing of NIST 800-53,
+          ISO 27001, PCI DSS, and others without any architectural changes. The
+          mapper, judge, and human review pipeline are production-ready and
+          framework-agnostic by design — CIS simply ran first.
         </div>
 
         <div className="results-performance">

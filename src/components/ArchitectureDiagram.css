@@ -44,6 +44,16 @@
   min-width: 100px;
 }
 
+.pipeline-handle {
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  opacity: 0 !important;
+}
+
 .pipeline-node--accent {
   border-color: var(--accent);
   background: var(--accent);
@@ -121,20 +131,6 @@
   height: 24px;
   border-radius: 4px;
   flex-shrink: 0;
-}
-
-/* Sequence Diagram Styling */
-.sequence-diagram-wrapper {
-  width: 100%;
-  overflow-x: auto;
-  background: var(--paper);
-  padding: var(--sp-4);
-  border-radius: 4px;
-}
-
-.sequence-diagram-wrapper .mermaid {
-  display: flex;
-  justify-content: center;
 }
 
 @media (max-width: 768px) {

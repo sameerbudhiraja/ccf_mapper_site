@@ -1,0 +1,20 @@
+{
+  "internal_control_id": "CHM-03",
+  "internal_control_name": "Segregation of Duties",
+  "processed_at": "2026-03-20T10:15:44.017238+00:00",
+  "total_mapped": 2,
+  "mappings": [
+    {
+      "safeguard_id": "5.4",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Restricting administrator privileges to dedicated accounts enforces segregation of duties and ensures production changes requiring elevated access are implemented only by authorized administrative identities."
+    },
+    {
+      "safeguard_id": "6.8",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Defining and maintaining role-based access control validates that access rights are authorized per role, ensuring only personnel with designated privileges can implement production environment changes."
+    }
+  ]
+}

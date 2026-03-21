@@ -1,0 +1,20 @@
+{
+  "internal_control_id": "CFM-12",
+  "internal_control_name": "Process Isolation",
+  "processed_at": "2026-03-20T10:11:37.980790+00:00",
+  "total_mapped": 2,
+  "mappings": [
+    {
+      "safeguard_id": "4.8",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Disabling unnecessary services enforces the single-function server requirement by removing secondary capabilities, directly supporting the one primary function per server objective."
+    },
+    {
+      "safeguard_id": "10.5",
+      "framework": "CIS Controls v8.1",
+      "mapping": "PARTIAL",
+      "reason": "Enabling anti-exploitation features like Data Execution Prevention (DEP) enforces memory isolation, satisfying the separate execution domain for each process requirement."
+    }
+  ]
+}

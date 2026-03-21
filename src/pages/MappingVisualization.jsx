@@ -27,7 +27,6 @@ import {
   safeguardGroups,
   domainColor,
   CIS_GROUP_LABELS,
-  getGlobalJudgeStats,
 } from "../utils/mappingData";
 import "./MappingVisualization.css";
 
@@ -164,8 +163,9 @@ function buildGraph() {
     if (!result) continue;
 
     for (const m of result.mappings ?? []) {
-      const mt = m.mapping; // FULL | PARTIAL | NONE
+      const mt = m.mapping;
       if (mt === "NONE") continue; // hide NONE by default
+      const isJudgeAdded = m.mapping_origin === "judge_added";
 
       const edgeId = `${ccfId}--${m.safeguard_id}`;
       edges.push({
@@ -175,17 +175,23 @@ function buildGraph() {
         type: "default",
         animated: false,
         style: {
-          stroke: "#9ca3af",
+          stroke: isJudgeAdded ? "#ea580c" : "#7c3aed",
           strokeWidth: 1.6,
-          opacity: 0.55,
+          opacity: 0.5,
+          strokeDasharray: isJudgeAdded ? "6 4" : undefined,
         },
         markerEnd: {
           type: MarkerType.ArrowClosed,
           width: 15,
           height: 15,
-          color: "#9ca3af",
+          color: isJudgeAdded ? "#ea580c" : "#7c3aed",
         },
-        data: { mapping: mt, ccfId, safeguardId: m.safeguard_id },
+        data: {
+          mapping: mt,
+          ccfId,
+          safeguardId: m.safeguard_id,
+          mappingOrigin: m.mapping_origin,
+        },
       });
     }
   }
@@ -320,7 +326,8 @@ function MappingVisualizationInner() {
 
         const isConnected = e.data?.ccfId === activeId;
         const highlightColor =
-          e.data?.mapping === "FULL" ? "#d946ef" : "#c084fc";
+          e.data?.mappingOrigin === "judge_added" ? "#ea580c" : "#7c3aed";
+        const highlightDash = e.data?.mappingOrigin === "judge_added";
 
         return {
           ...e,
@@ -330,8 +337,9 @@ function MappingVisualizationInner() {
             stroke: isConnected ? highlightColor : "#9ca3af",
             strokeWidth: isConnected ? 2.2 : 1.4,
             opacity: isConnected ? 0.98 : 0.24,
+            strokeDasharray: highlightDash ? "6 4" : undefined,
             filter: isConnected
-              ? "drop-shadow(0 0 5px rgba(216, 70, 239, 0.55))"
+              ? "drop-shadow(0 0 5px rgba(124, 58, 237, 0.45))"
               : "none",
           },
           markerEnd: {
@@ -420,9 +428,6 @@ function MappingVisualizationInner() {
   // ─── Domain list for legend ──────────
   const domainList = useMemo(() => Object.keys(domainGroups), []);
 
-  // ─── Global judge statistics ──────────
-  const globalStats = useMemo(() => getGlobalJudgeStats(), []);
-
   return (
     <div className="mapping-page" ref={containerRef}>
       {/* ── HEADER BAR ── */}
@@ -442,31 +447,23 @@ function MappingVisualizationInner() {
 
       {/* ── STATS BAR ── */}
       <div className="mapping-stats-bar">
-        <div className="stats-item">
-          <span className="stats-label">Total Mappings:</span>
-          <span className="stats-value">{globalStats.total}</span>
-        </div>
-        <div className="stats-item stats-approved">
-          <span className="stats-badge">✓</span>
-          <span className="stats-label">Auto-Approved:</span>
-          <span className="stats-value">{globalStats.autoApproved}</span>
-          <span className="stats-percent">
-            ({globalStats.autoApprovedPercent}%)
-          </span>
-        </div>
-        <div className="stats-item stats-flagged">
-          <span className="stats-badge">⚠</span>
-          <span className="stats-label">Flagged:</span>
-          <span className="stats-value">{globalStats.flagged}</span>
-          <span className="stats-percent">({globalStats.flaggedPercent}%)</span>
-        </div>
-        <div className="stats-item stats-rejected">
-          <span className="stats-badge">✕</span>
-          <span className="stats-label">Rejected:</span>
-          <span className="stats-value">{globalStats.rejected}</span>
-          <span className="stats-percent">
-            ({globalStats.rejectedPercent}%)
-          </span>
+        <div className="mapping-quality-summary">
+          <div className="quality-title">
+            Reported quality (after judge step on 50 controls)
+          </div>
+          <div className="quality-metrics">
+            <span className="quality-metric">62% exact match</span>
+            <span className="quality-metric">88% acceptable coverage</span>
+          </div>
+          <div className="quality-help">
+            <strong>Exact match (62%):</strong> For 62% of controls, the
+            automated result aligns exactly with expected mapping outcomes.
+          </div>
+          <div className="quality-help">
+            <strong>Acceptable coverage (88%):</strong> For 88% of controls, the
+            output is either exact or practically acceptable with minimal/no
+            correction.
+          </div>
         </div>
       </div>
 

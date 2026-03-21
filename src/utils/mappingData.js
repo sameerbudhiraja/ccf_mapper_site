@@ -1,30 +1,147 @@
 /**
  * Data loading and merging utilities for the CCF → CIS Mapping Visualizer.
  *
- * Only CCF controls that have a matching result file are included.
+ * The /mapping page is intentionally scoped to the tested 50 controls only:
+ * - mapper outputs: data/first_result_using_llm/*.json
+ * - judge outputs:  data/judge_results/*_judge.json
  */
 
-import controlsRaw from "../data/adobe_internal_controls.json";
+import controlsRaw from "../data/internal_controls/adobe_internal_controls.json";
+import cisExpectedRaw from "../data/correct_mapping/CIS_expected_mapping.csv?raw";
 
-// Eagerly import every result file produced by the mapper
-const resultModules = import.meta.glob("../data/result_data/*.json", {
+// Eagerly import only the tested result files
+const rawResultModules = import.meta.glob(
+  "../data/first_result_using_llm/*.json",
+  {
+    eager: true,
+  },
+);
+
+// Eagerly import judge outputs for the same tested controls
+const judgeModules = import.meta.glob("../data/judge_results/*_judge.json", {
   eager: true,
 });
 
 // ---------------------------------------------------------------------------
-// 1. Build resultMap  { 'AM-01': { ...resultJson } }
+// 1. Build resultMap { 'AM-01': { ...resultJson + judge enrichments } }
 // ---------------------------------------------------------------------------
-const resultMap = {};
-for (const [path, mod] of Object.entries(resultModules)) {
+
+const VERDICT_MAP = {
+  KEEP: "APPROVED",
+  WARN: "FLAGGED",
+  REJECT: "REJECTED",
+};
+
+const RATING_TO_CONFIDENCE = {
+  STRONG: 0.9,
+  ACCEPTABLE: 0.7,
+  WEAK: 0.5,
+};
+
+function normalizeJudgeVerdict(rawVerdict) {
+  if (!rawVerdict) return "APPROVED";
+  return VERDICT_MAP[rawVerdict] || "APPROVED";
+}
+
+function ratingToConfidence(rating) {
+  if (!rating) return 0.85;
+  return RATING_TO_CONFIDENCE[rating] ?? 0.85;
+}
+
+function sortSafeguardIds(a, b) {
+  const [aM, aS] = a.split(".").map(Number);
+  const [bM, bS] = b.split(".").map(Number);
+  return aM - bM || aS - bS;
+}
+
+const rawResultMap = {};
+for (const mod of Object.values(rawResultModules)) {
   const data = mod.default ?? mod;
-  const id = data.internal_control_id; // e.g. "AM-01"
-  if (id) resultMap[id] = data;
+  const id = data.internal_control_id;
+  if (id) rawResultMap[id] = data;
+}
+
+const judgeMap = {};
+for (const [path, mod] of Object.entries(judgeModules)) {
+  const data = mod.default ?? mod;
+  const id =
+    data.internal_control_id ||
+    path.split("/").pop()?.replace("_judge.json", "");
+  if (id) judgeMap[id] = data;
+}
+
+const resultMap = {};
+for (const [id, judge] of Object.entries(judgeMap)) {
+  const rawResult = rawResultMap[id];
+  const rawBySafeguardId = Object.fromEntries(
+    (rawResult?.mappings ?? []).map((mapping) => [
+      mapping.safeguard_id,
+      mapping,
+    ]),
+  );
+
+  const finalMappings = [];
+  const seenSafeguards = new Set();
+
+  for (const judgeEntry of judge.per_mapping_verdicts ?? []) {
+    const safeguardId = judgeEntry.external_id;
+    if (!safeguardId || seenSafeguards.has(safeguardId)) continue;
+    if (judgeEntry.verdict === "REJECT") continue;
+
+    const rawMapping = rawBySafeguardId[safeguardId];
+    finalMappings.push({
+      safeguard_id: safeguardId,
+      framework: rawMapping?.framework || "CIS Controls v8.1",
+      mapping: rawMapping?.mapping || "COVERAGE",
+      reason: rawMapping?.reason || judgeEntry.judge_note || "",
+      judge_verdict: normalizeJudgeVerdict(judgeEntry.verdict),
+      confidence: ratingToConfidence(judgeEntry.rationale_rating),
+      judge_note: judgeEntry.judge_note,
+      rule_violations: judgeEntry.rule_violations ?? [],
+      mapping_origin: "judge_kept",
+      mapping_origin_label: "Kept after judge",
+      external_title: judgeEntry.external_title || null,
+    });
+    seenSafeguards.add(safeguardId);
+  }
+
+  for (const missing of judge.false_negatives ?? []) {
+    const safeguardId = missing.external_id;
+    if (!safeguardId || seenSafeguards.has(safeguardId)) continue;
+
+    finalMappings.push({
+      safeguard_id: safeguardId,
+      framework: "CIS Controls v8.1",
+      mapping: "COVERAGE",
+      reason: missing.reason_should_be_included || "Added by judge review.",
+      judge_verdict: "APPROVED",
+      confidence: 0.85,
+      judge_note: missing.reason_should_be_included || null,
+      rule_violations: [],
+      mapping_origin: "judge_added",
+      mapping_origin_label: "Added by judge",
+      external_title: missing.external_title || null,
+    });
+    seenSafeguards.add(safeguardId);
+  }
+
+  resultMap[id] = {
+    internal_control_id: id,
+    internal_control_name: rawResult?.internal_control_name || null,
+    processed_at: rawResult?.processed_at || null,
+    total_mapped: finalMappings.length,
+    mappings: finalMappings,
+    overall_judge_verdict: normalizeJudgeVerdict(judge.overall_verdict),
+    overall_judge_confidence: judge.overall_confidence,
+    quarantine_reason: judge.quarantine_reason || null,
+    recovery_hint: judge.recovery_hint || null,
+  };
 }
 
 // ---------------------------------------------------------------------------
 // 2. Filter controls → only those with a result file
 // ---------------------------------------------------------------------------
-const controls = controlsRaw.filter((c) => resultMap[c["CCF ID"]]);
+const controls = controlsRaw.filter((c) => judgeMap[c["CCF ID"]]);
 
 // ---------------------------------------------------------------------------
 // 3. Domain color palette (extended to cover all domains)
@@ -60,7 +177,7 @@ function domainColor(domain) {
 }
 
 // ---------------------------------------------------------------------------
-// 4. Collect unique safeguards from ALL result files
+// 4. Collect safeguards from CIS universe + final result files
 // ---------------------------------------------------------------------------
 // safeguardMeta[safeguard_id] = { id, framework, groupNum, groupLabel }
 const safeguardMeta = {};
@@ -87,26 +204,35 @@ const CIS_GROUP_LABELS = {
   18: "Penetration Testing",
 };
 
+const cisUniverseSafeguardIds = new Set(
+  cisExpectedRaw.match(/\b\d+\.\d+\b/g) ?? [],
+);
+
+// CIS v8.1 includes 16.4, which may be absent in local reference CSV rows.
+const REQUIRED_CIS_SAFEGUARD_IDS = ["16.4"];
+for (const safeguardId of REQUIRED_CIS_SAFEGUARD_IDS) {
+  cisUniverseSafeguardIds.add(safeguardId);
+}
+
 for (const result of Object.values(resultMap)) {
-  for (const m of result.mappings ?? []) {
-    if (!safeguardMeta[m.safeguard_id]) {
-      const groupNum = parseInt(m.safeguard_id, 10);
-      safeguardMeta[m.safeguard_id] = {
-        id: m.safeguard_id,
-        framework: m.framework,
-        groupNum,
-        groupLabel: CIS_GROUP_LABELS[groupNum] || `Control ${groupNum}`,
-      };
-    }
+  for (const mapping of result.mappings ?? []) {
+    cisUniverseSafeguardIds.add(mapping.safeguard_id);
   }
 }
 
-// Sort safeguards numerically
-const safeguards = Object.values(safeguardMeta).sort((a, b) => {
-  const [aM, aS] = a.id.split(".").map(Number);
-  const [bM, bS] = b.id.split(".").map(Number);
-  return aM - bM || aS - bS;
-});
+for (const safeguardId of [...cisUniverseSafeguardIds].sort(sortSafeguardIds)) {
+  const groupNum = parseInt(safeguardId, 10);
+  safeguardMeta[safeguardId] = {
+    id: safeguardId,
+    framework: "CIS Controls v8.1",
+    groupNum,
+    groupLabel: CIS_GROUP_LABELS[groupNum] || `Control ${groupNum}`,
+  };
+}
+
+const safeguards = Object.values(safeguardMeta).sort((a, b) =>
+  sortSafeguardIds(a.id, b.id),
+);
 
 // Group safeguards by groupNum
 const safeguardGroups = {};
@@ -176,14 +302,26 @@ function getMappingStatus(mapping) {
 function getControlJudgeStats(controlId) {
   const result = resultMap[controlId];
   if (!result || !result.mappings) {
-    return { autoApproved: 0, flagged: 0, rejected: 0, total: 0 };
+    return {
+      autoApproved: 0,
+      flagged: 0,
+      rejected: 0,
+      addedByJudge: 0,
+      keptAfterJudge: 0,
+      total: 0,
+    };
   }
 
   let autoApproved = 0,
     flagged = 0,
-    rejected = 0;
+    rejected = 0,
+    addedByJudge = 0,
+    keptAfterJudge = 0;
 
   for (const m of result.mappings) {
+    if (m.mapping_origin === "judge_added") addedByJudge++;
+    if (m.mapping_origin === "judge_kept") keptAfterJudge++;
+
     const { verdict, confidence } = getMappingJudgeInfo(m);
 
     if (verdict === "APPROVED" && confidence >= 0.8) {
@@ -199,6 +337,8 @@ function getControlJudgeStats(controlId) {
     autoApproved,
     flagged,
     rejected,
+    addedByJudge,
+    keptAfterJudge,
     total: result.mappings.length,
   };
 }

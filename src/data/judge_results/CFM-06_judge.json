@@ -1,0 +1,16 @@
+{
+  "internal_control_id": "CFM-06",
+  "overall_verdict": "APPROVED_WITH_WARNINGS",
+  "overall_confidence": 0.75,
+  "overall_summary": "The mapping demonstrates strong recall for technical 'deny' controls (allowlisting, firewalls, filtering) but suffers from generic, templated rationales that lack specificity. Several mapped safeguards (5.3, 5.4, 10.1, 9.7) represent process or deployment actions rather than explicit configuration deny lists, warranting WARN flags for over-inclusion under Rule 16/Change 5. One credible false negative (CIS 4.6) was identified as it explicitly mandates denying insecure protocols via configuration.",
+  "per_mapping_verdicts": [],
+  "false_negatives": [
+    {
+      "external_id": "4.6",
+      "external_title": "Securely Manage Enterprise Assets and Software",
+      "reason_should_be_included": "Primary action test passed: Safeguard explicitly mandates 'Do not use insecure management protocols', which is a static configuration deny list matching CFM-06's primary action. Displacement test passed: Removing this would leave insecure protocol usage uncovered."
+    }
+  ],
+  "quarantine_reason": null,
+  "recovery_hint": "Refine rationales to reference specific control language (e.g., 'default-deny', 'block', 'disable') rather than generic templates. Review WARN mappings (5.3, 5.4, 10.1, 9.7) to confirm if process/deployment actions qualify as configuration deny lists under strict Rule 16 interpretation. Add CIS 4.6 to the mapping set."
+}

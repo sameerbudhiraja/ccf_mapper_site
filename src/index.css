@@ -18,7 +18,8 @@
 
   /* Typography */
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  --heading: 'Montserrat', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -70,6 +71,15 @@ body {
   line-height: 1.8;
   color: var(--ink);
   background: var(--paper);
+}
+
+h1, h2, h3, h4, h5, h6,
+.section__heading {
+  font-family: var(--heading);
+}
+
+code, pre, kbd, samp {
+  font-family: var(--mono);
 }
 
 img {
@@ -315,6 +325,10 @@ a:hover {
   font-weight: 600;
 }
 
+.mobile-desktop-notice {
+  display: none;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   :root {
@@ -325,5 +339,19 @@ a:hover {
 
   .section {
     padding: var(--sp-12) var(--sp-4);
+  }
+
+  .mobile-desktop-notice {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    text-align: center;
+    padding: var(--sp-3) var(--sp-4);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--paper);
+    background: var(--ink);
+    border-bottom: 2px solid var(--accent);
   }
 }

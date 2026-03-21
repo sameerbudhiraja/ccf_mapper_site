@@ -54,13 +54,18 @@ function MainPage() {
 
 function App() {
   return (
-    <Suspense fallback={<AppLoadingFallback />}>
-      <Routes>
-        <Route path="/" element={<MainPage />} />
-        <Route path="/mapping" element={<MappingVisualization />} />
-        <Route path="*" element={<MainPage />} />
-      </Routes>
-    </Suspense>
+    <>
+      <div className="mobile-desktop-notice" role="status" aria-live="polite">
+        Switch to desktop mode for better view.
+      </div>
+      <Suspense fallback={<AppLoadingFallback />}>
+        <Routes>
+          <Route path="/" element={<MainPage />} />
+          <Route path="/mapping" element={<MappingVisualization />} />
+          <Route path="*" element={<MainPage />} />
+        </Routes>
+      </Suspense>
+    </>
   );
 }
 

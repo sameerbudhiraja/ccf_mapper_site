@@ -23,7 +23,10 @@ function BlogHeader({ linkPrefix = "", brandHref = "#" }) {
           <a href={`${linkPrefix}#progress`} className="blog-header__link">
             Progress
           </a>
-          <a href={`${linkPrefix}#github`} className="blog-header__link">
+          <a
+            href={`https://github.com/sameerbudhiraja/ccf_mapper`}
+            className="blog-header__link"
+          >
             Github
           </a>
         </nav>

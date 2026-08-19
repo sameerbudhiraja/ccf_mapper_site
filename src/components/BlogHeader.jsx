@@ -23,6 +23,9 @@ function BlogHeader({ linkPrefix = "", brandHref = "#" }) {
           <a href={`${linkPrefix}#progress`} className="blog-header__link">
             Progress
           </a>
+          <a href={`${linkPrefix}#github`} className="blog-header__link">
+            Github
+          </a>
         </nav>
       </div>
     </header>

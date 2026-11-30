@@ -27,13 +27,13 @@ function BlogHeader({ linkPrefix = "", brandHref = "#" }) {
           <Link to="/mapping" className="blog-header__link">
             Visualization
           </Link>
-          <a
-            href={`https://github.com/sameerbudhiraja/ccf_mapper`}
-            className="blog-header__link"
-          >
-            Github
-          </a>
         </nav>
+        <a
+          href={`https://github.com/sameerbudhiraja/ccf_mapper`}
+          className="blog-header__github"
+        >
+          Github
+        </a>
       </div>
     </header>
   );

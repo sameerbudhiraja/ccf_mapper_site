@@ -48,6 +48,7 @@
 
 .blog-header__nav {
   display: flex;
+  align-items: center;
   gap: var(--sp-6);
 }
 
@@ -61,6 +62,25 @@
 .blog-header__link:hover {
   color: var(--ink);
   opacity: 1;
+}
+
+.blog-header__github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-400);
+  transition: color var(--transition);
+}
+
+.blog-header__github:hover {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.blog-header__github-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
 }
 
 @media (max-width: 640px) {

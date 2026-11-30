@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import "./WhatsWorking.css";
 import AM01MiniViz from "./AM01MiniViz";
+import { BENCHMARKS, formatPercent } from "../data/benchmarks";
 
 function WhatsWorking() {
   return (
@@ -72,10 +73,36 @@ function WhatsWorking() {
 
           <ul className="results-performance__list">
             <li>
-              <strong>62% exact match</strong>
+              <span>Micro precision</span>
+              <strong>{formatPercent(BENCHMARKS.microPrecision)}</strong>
             </li>
             <li>
-              <strong>88% acceptable coverage</strong>
+              <span>Micro recall</span>
+              <strong>{formatPercent(BENCHMARKS.microRecall)}</strong>
+            </li>
+            <li>
+              <span>Micro F1</span>
+              <strong>{formatPercent(BENCHMARKS.microF1)}</strong>
+            </li>
+            <li>
+              <span>Macro precision</span>
+              <strong>{formatPercent(BENCHMARKS.macroPrecision)}</strong>
+            </li>
+            <li>
+              <span>Macro recall</span>
+              <strong>{formatPercent(BENCHMARKS.macroRecall)}</strong>
+            </li>
+            <li>
+              <span>Macro F1</span>
+              <strong>{formatPercent(BENCHMARKS.macroF1)}</strong>
+            </li>
+            <li>
+              <span>Exact match</span>
+              <strong>{formatPercent(BENCHMARKS.exactMatch)}</strong>
+            </li>
+            <li>
+              <span>Acceptable coverage</span>
+              <strong>{formatPercent(BENCHMARKS.acceptableCoverage)}</strong>
             </li>
           </ul>
 
@@ -85,11 +112,27 @@ function WhatsWorking() {
 
           <ul className="results-performance__explanations">
             <li>
-              <strong>Exact match (62%)</strong>: For 62% of controls, the
+              <strong>Micro precision / recall / F1:</strong> Aggregate scores
+              across every control-safeguard pair, so each individual mapping
+              decision counts equally.
+            </li>
+            <li>
+              <strong>Macro precision / recall / F1:</strong> Per-control
+              averages, so each control counts equally regardless of how many
+              safeguards it maps to.
+            </li>
+            <li>
+              <strong>
+                Exact match ({formatPercent(BENCHMARKS.exactMatch)}):
+              </strong>{" "}
+              For {formatPercent(BENCHMARKS.exactMatch)} of controls, the
               automated result aligns exactly with expected mapping outcomes.
             </li>
             <li>
-              <strong>Acceptable coverage (88%)</strong>: For 88% of controls,
+              <strong>
+                Acceptable coverage ({formatPercent(BENCHMARKS.acceptableCoverage)}):
+              </strong>{" "}
+              For {formatPercent(BENCHMARKS.acceptableCoverage)} of controls,
               the output is either exact or practically acceptable with
               minimal/no correction.
             </li>

@@ -28,6 +28,7 @@ import {
   domainColor,
   CIS_GROUP_LABELS,
 } from "../utils/mappingData";
+import { BENCHMARKS, formatPercent } from "../data/benchmarks";
 import "./MappingVisualization.css";
 
 // ─── Node Types ──────────────────────────────────────────────────────────────
@@ -452,15 +453,45 @@ function MappingVisualizationInner() {
             Reported quality (after judge step on 50 controls)
           </div>
           <div className="quality-metrics">
-            <span className="quality-metric">62% exact match</span>
-            <span className="quality-metric">88% acceptable coverage</span>
+            <span className="quality-metric">
+              Micro precision {formatPercent(BENCHMARKS.microPrecision)}
+            </span>
+            <span className="quality-metric">
+              Micro recall {formatPercent(BENCHMARKS.microRecall)}
+            </span>
+            <span className="quality-metric">
+              Micro F1 {formatPercent(BENCHMARKS.microF1)}
+            </span>
+            <span className="quality-metric">
+              Macro precision {formatPercent(BENCHMARKS.macroPrecision)}
+            </span>
+            <span className="quality-metric">
+              Macro recall {formatPercent(BENCHMARKS.macroRecall)}
+            </span>
+            <span className="quality-metric">
+              Macro F1 {formatPercent(BENCHMARKS.macroF1)}
+            </span>
+            <span className="quality-metric">
+              Exact match {formatPercent(BENCHMARKS.exactMatch)}
+            </span>
+            <span className="quality-metric">
+              Acceptable coverage {formatPercent(BENCHMARKS.acceptableCoverage)}
+            </span>
           </div>
           <div className="quality-help">
-            <strong>Exact match (62%):</strong> For 62% of controls, the
+            <strong>Micro</strong> aggregates every control-safeguard pair;{" "}
+            <strong>macro</strong> averages per control.
+          </div>
+          <div className="quality-help">
+            <strong>Exact match ({formatPercent(BENCHMARKS.exactMatch)}):</strong>{" "}
+            For {formatPercent(BENCHMARKS.exactMatch)} of controls, the
             automated result aligns exactly with expected mapping outcomes.
           </div>
           <div className="quality-help">
-            <strong>Acceptable coverage (88%):</strong> For 88% of controls, the
+            <strong>
+              Acceptable coverage ({formatPercent(BENCHMARKS.acceptableCoverage)}):
+            </strong>{" "}
+            For {formatPercent(BENCHMARKS.acceptableCoverage)} of controls, the
             output is either exact or practically acceptable with minimal/no
             correction.
           </div>

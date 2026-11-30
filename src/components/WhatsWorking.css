@@ -15,6 +15,7 @@
 .results-performance__list {
   list-style: none;
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--sp-3);
   padding: 0;
   margin: var(--sp-4) 0;
@@ -27,6 +28,16 @@
   background: var(--paper);
   color: var(--gray-600);
   font-size: var(--text-sm);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.results-performance__list li strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .results-performance__explanations {

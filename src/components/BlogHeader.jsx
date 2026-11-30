@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./BlogHeader.css";
 
 function BlogHeader({ linkPrefix = "", brandHref = "#" }) {
@@ -23,6 +24,9 @@ function BlogHeader({ linkPrefix = "", brandHref = "#" }) {
           <a href={`${linkPrefix}#progress`} className="blog-header__link">
             Progress
           </a>
+          <Link to="/mapping" className="blog-header__link">
+            Visualization
+          </Link>
           <a
             href={`https://github.com/sameerbudhiraja/ccf_mapper`}
             className="blog-header__link"
